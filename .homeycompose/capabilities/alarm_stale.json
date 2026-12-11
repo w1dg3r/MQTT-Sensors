@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Sensor silent"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "insightsTitleTrue": {
+    "en": "Sensor went silent"
+  },
+  "insightsTitleFalse": {
+    "en": "Sensor heard again"
+  },
+  "icon": "/assets/capabilities/clock.svg"
+}

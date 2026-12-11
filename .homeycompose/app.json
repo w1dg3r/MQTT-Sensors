@@ -1,0 +1,35 @@
+{
+  "id": "com.acranium.mqttsensors",
+  "version": "0.1.0",
+  "compatibility": ">=10.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "MQTT Sensors"
+  },
+  "description": {
+    "en": "Read-only sensors from MQTT topics: BTHome Bluetooth sensors bridged by Shelly scripts"
+  },
+  "brandColor": "#2E7D32",
+  "category": [
+    "climate"
+  ],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.jpg"
+  },
+  "author": {
+    "name": "Roger Florén"
+  },
+  "source": "https://github.com/w1dg3r/MQTT-Sensors",
+  "api": {
+    "getStatus": {
+      "method": "get",
+      "path": "/status"
+    }
+  }
+}

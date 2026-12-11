@@ -1,0 +1,65 @@
+{
+  "name": {
+    "en": "BTHome sensor (via MQTT)"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "measure_battery",
+    "measure_minutes_since_seen",
+    "alarm_stale"
+  ],
+  "energy": {
+    "batteries": [
+      "CR2032"
+    ]
+  },
+  "images": {
+    "small": "/drivers/bthome/assets/images/small.png",
+    "large": "/drivers/bthome/assets/images/large.png",
+    "xlarge": "/drivers/bthome/assets/images/xlarge.png"
+  },
+  "settings": [
+    {
+      "id": "stale_minutes",
+      "type": "number",
+      "label": {
+        "en": "Silent after (minutes)"
+      },
+      "hint": {
+        "en": "Raise 'Sensor silent' when nothing has been heard from the sensor for this long."
+      },
+      "value": 30,
+      "min": 5,
+      "max": 1440
+    },
+    {
+      "id": "topic",
+      "type": "label",
+      "label": {
+        "en": "Last MQTT topic"
+      },
+      "value": ""
+    },
+    {
+      "id": "addr",
+      "type": "label",
+      "label": {
+        "en": "Bluetooth MAC"
+      },
+      "value": ""
+    }
+  ],
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

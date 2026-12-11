@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px; color: #333; }
+    fieldset { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-bottom: 16px; }
+    legend { font-weight: bold; }
+    label { display: block; margin: 8px 0 4px; font-weight: 500; }
+    input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+    .hint { font-size: 0.85em; color: #777; margin-top: 4px; }
+    #status { font-weight: bold; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+    td, th { text-align: left; padding: 4px; border-bottom: 1px solid #eee; }
+  </style>
+</head>
+
+<body>
+  <div id="status">Status: ...</div>
+
+  <fieldset>
+    <legend>Broker</legend>
+    <label>Host</label><input id="host" type="text" placeholder="127.0.0.1 (this Homey)" />
+    <label>Port</label><input id="port" type="number" placeholder="1883" />
+    <label>Username</label><input id="user" type="text" />
+    <label>Password</label><input id="pass" type="password" />
+    <label>Topic filters</label><input id="filters" type="text" placeholder="shelly/+" />
+    <div class="hint">Comma-separated MQTT filters. <code>shelly/+</code> matches <code>shelly/emma_ht</code>
+      but not <code>shelly/weather/ws90</code> or <code>.../health</code>.</div>
+  </fieldset>
+
+  <button id="save" class="homey-button-primary-full">Save</button>
+  <p id="saved" style="color:#2E7D32;height:1em;"></p>
+
+  <fieldset>
+    <legend>Sensors heard since app start</legend>
+    <table>
+      <thead><tr><th>Topic</th><th>MAC</th><th>Last</th><th>Values</th></tr></thead>
+      <tbody id="sensors"></tbody>
+    </table>
+  </fieldset>
+
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      const fields = { host: 'mqtt_host', port: 'mqtt_port', user: 'mqtt_user', pass: 'mqtt_pass', filters: 'mqtt_filters' };
+
+      Object.entries(fields).forEach(([el, key]) => {
+        Homey.get(key, (err, value) => {
+          if (!err && value !== null && value !== undefined) document.getElementById(el).value = value;
+        });
+      });
+
+      document.getElementById('save').addEventListener('click', () => {
+        Object.entries(fields).forEach(([el, key]) => {
+          const value = document.getElementById(el).value.trim();
+          Homey.set(key, el === 'port' ? (Number(value) || 1883) : value);
+        });
+        document.getElementById('saved').textContent = 'Saved, reconnecting...';
+        setTimeout(() => { document.getElementById('saved').textContent = ''; }, 3000);
+      });
+
+      function refresh() {
+        Homey.api('GET', '/status', null, (err, res) => {
+          if (err) return;
+          document.getElementById('status').textContent = 'Status: ' + res.status + ' (' + res.messages + ' messages)';
+          const rows = res.sensors.map((s) => {
+            const age = Math.round((Date.now() - s.ts) / 1000) + ' s ago';
+            const p = s.payload;
+            const values = ['Temperature', 'Humidity', 'Battery', 'rssi']
+              .filter((k) => p[k] !== undefined).map((k) => k + ' ' + p[k]).join(', ');
+            return '<tr><td>' + s.topic + '</td><td>' + s.addr + '</td><td>' + age + '</td><td>' + values + '</td></tr>';
+          });
+          document.getElementById('sensors').innerHTML = rows.join('') || '<tr><td colspan="4">None yet</td></tr>';
+        });
+      }
+
+      Homey.on('status', refresh);
+      refresh();
+      setInterval(refresh, 10000);
+      Homey.ready();
+    }
+  </script>
+</body>
+
+</html>

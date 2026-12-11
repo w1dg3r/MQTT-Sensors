@@ -1,0 +1,12 @@
+{
+  "name": "com.acranium.mqttsensors",
+  "version": "0.1.0",
+  "description": "Read-only Homey sensors from MQTT topics",
+  "main": "app.js",
+  "dependencies": {
+    "mqtt": "^5.3.5"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

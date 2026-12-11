@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Signal"
+  },
+  "units": {
+    "en": "dBm"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/signal.svg"
+}

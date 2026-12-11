@@ -1,0 +1,153 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "com.acranium.mqttsensors",
+  "version": "0.1.0",
+  "compatibility": ">=10.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "MQTT Sensors"
+  },
+  "description": {
+    "en": "Read-only sensors from MQTT topics: BTHome Bluetooth sensors bridged by Shelly scripts"
+  },
+  "brandColor": "#2E7D32",
+  "category": [
+    "climate"
+  ],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.jpg"
+  },
+  "author": {
+    "name": "Roger Florén"
+  },
+  "source": "https://github.com/w1dg3r/MQTT-Sensors",
+  "api": {
+    "getStatus": {
+      "method": "get",
+      "path": "/status"
+    }
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "BTHome sensor (via MQTT)"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "measure_battery",
+        "measure_minutes_since_seen",
+        "alarm_stale"
+      ],
+      "energy": {
+        "batteries": [
+          "CR2032"
+        ]
+      },
+      "images": {
+        "small": "/drivers/bthome/assets/images/small.png",
+        "large": "/drivers/bthome/assets/images/large.png",
+        "xlarge": "/drivers/bthome/assets/images/xlarge.png"
+      },
+      "settings": [
+        {
+          "id": "stale_minutes",
+          "type": "number",
+          "label": {
+            "en": "Silent after (minutes)"
+          },
+          "hint": {
+            "en": "Raise 'Sensor silent' when nothing has been heard from the sensor for this long."
+          },
+          "value": 30,
+          "min": 5,
+          "max": 1440
+        },
+        {
+          "id": "topic",
+          "type": "label",
+          "label": {
+            "en": "Last MQTT topic"
+          },
+          "value": ""
+        },
+        {
+          "id": "addr",
+          "type": "label",
+          "label": {
+            "en": "Bluetooth MAC"
+          },
+          "value": ""
+        }
+      ],
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "bthome"
+    }
+  ],
+  "capabilities": {
+    "alarm_stale": {
+      "type": "boolean",
+      "title": {
+        "en": "Sensor silent"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "insightsTitleTrue": {
+        "en": "Sensor went silent"
+      },
+      "insightsTitleFalse": {
+        "en": "Sensor heard again"
+      },
+      "icon": "/assets/capabilities/clock.svg"
+    },
+    "measure_minutes_since_seen": {
+      "type": "number",
+      "title": {
+        "en": "Last heard"
+      },
+      "units": {
+        "en": "min"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/clock.svg"
+    },
+    "measure_rssi": {
+      "type": "number",
+      "title": {
+        "en": "Signal"
+      },
+      "units": {
+        "en": "dBm"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/signal.svg"
+    }
+  }
+}
