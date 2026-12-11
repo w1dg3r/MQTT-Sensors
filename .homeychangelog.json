@@ -1,0 +1,5 @@
+{
+  "0.1.0": {
+    "en": "First version: Shelly BLU / BTHome sensors bridged to MQTT by a Shelly script, with last-heard time and a silent-sensor alarm."
+  }
+}
