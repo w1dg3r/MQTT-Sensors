@@ -1,4 +1,7 @@
 {
+  "0.1.1": {
+    "en": "Devices get their values at pairing instead of waiting for the next message. 'Last heard' counts from the sensor's last message. Per-device settings choose which values are shown (signal hidden by default)."
+  },
   "0.1.0": {
     "en": "First version: Shelly BLU / BTHome sensors bridged to MQTT by a Shelly script, with last-heard time and a silent-sensor alarm."
   }

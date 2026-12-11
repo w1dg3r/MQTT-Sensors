@@ -20,6 +20,70 @@
   },
   "settings": [
     {
+      "type": "group",
+      "label": {
+        "en": "Show values"
+      },
+      "children": [
+        {
+          "id": "show_temperature",
+          "type": "checkbox",
+          "label": {
+            "en": "Temperature"
+          },
+          "value": true
+        },
+        {
+          "id": "show_humidity",
+          "type": "checkbox",
+          "label": {
+            "en": "Humidity"
+          },
+          "value": true
+        },
+        {
+          "id": "show_rssi",
+          "type": "checkbox",
+          "label": {
+            "en": "Signal (dBm)"
+          },
+          "value": false
+        },
+        {
+          "id": "show_pressure",
+          "type": "checkbox",
+          "label": {
+            "en": "Pressure"
+          },
+          "value": true
+        },
+        {
+          "id": "show_luminance",
+          "type": "checkbox",
+          "label": {
+            "en": "Light"
+          },
+          "value": true
+        },
+        {
+          "id": "show_contact",
+          "type": "checkbox",
+          "label": {
+            "en": "Door/window"
+          },
+          "value": true
+        },
+        {
+          "id": "show_motion",
+          "type": "checkbox",
+          "label": {
+            "en": "Motion"
+          },
+          "value": true
+        }
+      ]
+    },
+    {
       "id": "stale_minutes",
       "type": "number",
       "label": {
